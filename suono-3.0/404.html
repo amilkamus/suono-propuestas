@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada — Suono Master</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/suono3.css">
+<style>
+  .e404{min-height:62vh;display:grid;place-items:center;text-align:center;padding:clamp(56px,9vw,120px) var(--gut)}
+  .e404 .code{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);margin-bottom:18px}
+  .e404 h1{font-size:clamp(30px,6vw,60px);margin-bottom:18px}
+  .e404 p{color:var(--ink-2);max-width:46ch;margin:0 auto 30px}
+  .e404 .acts404{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="announce">
+  <div class="wide announce-in">
+    <div class="marquee"><div class="marquee-track" id="mq">
+      <span>Distribuidores oficiales de las mejores marcas</span>
+      <span>Asesoría técnica sin costo</span>
+      <span>Cotización el mismo día</span>
+      <span>Envíos a todo el Perú</span>
+    </div></div>
+    <nav class="announce-links" aria-label="Enlaces de utilidad">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#asesoria">Contacto</a>
+      <a href="checkout.html">Mi cotización</a>
+    </nav>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wide header-in">
+    <a class="logo" href="index.html" aria-label="Suono Master — inicio">
+      <img src="assets/img/sm_suono2.png" alt="Suono Master" width="460" height="192">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+    <div class="actions">
+      <button class="icon-btn" id="openSearch" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" data-open-quote aria-label="Ver mi cotización">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="badge num" data-quote-count hidden>0</span>
+      </button>
+      <button class="icon-btn burger" id="openMenu" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="Buscar">
+  <button class="icon-btn search-close" id="closeSearch" aria-label="Cerrar búsqueda">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <div class="search-box">
+    <form class="search-field" role="search">
+      <svg viewBox="0 0 24 24" fill="none" width="26" height="26" style="color:var(--volt);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="¿Qué equipo buscas?" aria-label="Buscar productos">
+    </form>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú"><div id="drawerBody"></div></aside>
+
+<aside class="quote" id="quote" aria-label="Mi cotización">
+  <div class="q-head">
+    <h2>Mi cotización</h2>
+    <button class="icon-btn" id="qClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="q-body" id="qBody"></div>
+  <div class="q-foot" id="qFoot">
+    <div id="qResumen" hidden></div>
+    <div class="no-price">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+      <span>Los precios se confirman en la cotización, según stock y condiciones de entrega.</span>
+    </div>
+    <a class="btn btn-volt btn-block" href="checkout.html"><span>Solicitar cotización</span></a>
+    <a class="btn btn-ghost btn-block" id="qWa" href="https://wa.me/51936765053" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+  </div>
+</aside>
+<main id="main">
+  <div class="e404">
+    <div>
+      <p class="code">Error 404</p>
+      <h1 class="display">Esta página no existe</h1>
+      <p>Puede que el enlace esté roto o que el equipo ya no esté en catálogo. Busca lo que necesitas o escríbenos y lo ubicamos por ti.</p>
+      <div class="acts404">
+        <a class="btn btn-volt" href="categoria.html"><span>Ver el catálogo</span></a>
+        <a class="btn btn-ghost" href="index.html"><span>Ir al inicio</span></a>
+        <a class="btn btn-wa" href="https://wa.me/51936765053" target="_blank" rel="noopener"><span>Buscarlo por WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+</main>
+<script src="assets/catalogo.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

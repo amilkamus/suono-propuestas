@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producto — Suono Master</title>
+<meta name="description" content="Ficha técnica y cotización de equipos de audio profesional en Suono Master. Distribuidores oficiales con asesoría técnica.">
+<link rel="stylesheet" href="assets/suono.css">
+<style>
+  .crumb{border-bottom:1px solid var(--line);background:var(--panel)}
+  .crumb-in{display:flex;align-items:center;gap:9px;height:46px;font-size:12.5px;color:var(--mute-2);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .crumb-in::-webkit-scrollbar{display:none}
+  .crumb-in a{color:var(--mute);transition:color .3s}
+  .crumb-in a:hover{color:var(--volt)}
+  .crumb-in svg{width:11px;height:11px;flex-shrink:0;opacity:.5}
+  .crumb-in .cur{color:var(--paper)}
+
+  .pdp{padding-block:clamp(26px,3.5vw,48px)}
+  .pdp-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+  /* minmax(0,…) y min-width:0 — con `1fr` el mínimo es min-content y la
+     columna se estiraba al contenido más ancho, desbordando en móvil. */
+  @media (max-width:1000px){.pdp-top{grid-template-columns:minmax(0,1fr)}}
+  .pdp-top>*{min-width:0}
+
+  .gal{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:start}
+  .gal>*{min-width:0}
+  @media (max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
+  .thumbs{display:flex;flex-direction:column;gap:9px}
+  @media (max-width:560px){.thumbs{flex-direction:row;order:2;overflow-x:auto}}
+  .thumb{width:78px;height:78px;flex-shrink:0;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);overflow:hidden;padding:6px;transition:border-color .3s var(--ease)}
+  .thumb img{width:100%;height:100%;object-fit:contain}
+  .thumb[aria-current="true"]{border-color:var(--volt)}
+  .stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);aspect-ratio:1/1;overflow:hidden;cursor:zoom-in}
+  .stage img{width:100%;height:100%;object-fit:contain;padding:5%;transition:opacity .35s var(--ease),transform .5s var(--ease-out)}
+  .stage.zoom img{transform:scale(1.9)}
+  .stage .hint{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(0,0,0,.62);color:#fff;font-size:11px;padding:5px 10px;border-radius:var(--r-xs);display:flex;align-items:center;gap:6px;pointer-events:none}
+  .stage .hint svg{width:12px;height:12px}
+
+  .buy{position:sticky;top:100px}
+  @media (max-width:1000px){.buy{position:static}}
+  .p-brand{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--volt);margin-bottom:10px;display:block}
+  .p-title{font-size:clamp(21px,2.5vw,31px);line-height:1.2;font-weight:600;margin:0 0 12px;letter-spacing:-.01em}
+  .p-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute-2);margin-bottom:20px}
+  .p-meta .sku{font-family:"IBM Plex Mono",monospace;overflow-wrap:anywhere}
+  .p-title{overflow-wrap:anywhere}
+  .p-meta .sep{width:1px;height:12px;background:var(--line-2)}
+
+  .askbox{border:1px solid rgba(235,190,0,.3);background:var(--volt-dim);border-radius:var(--r-md);padding:20px;margin-bottom:16px}
+  .askbox .t{display:flex;align-items:center;gap:11px;font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(19px,2.4vw,25px);color:var(--volt);letter-spacing:-.01em}
+  .askbox .t svg{width:23px;height:23px;flex-shrink:0}
+  .askbox p{margin:10px 0 0;font-size:13.5px;color:var(--paper);line-height:1.6}
+  .askbox ul{margin:14px 0 0;display:grid;gap:7px}
+  .askbox li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--mute)}
+  .askbox li svg{width:14px;height:14px;color:var(--volt);flex-shrink:0;margin-top:3px}
+
+  .qty-row{display:flex;gap:10px;margin-bottom:10px}
+  /* El CTA no encoge (white-space:nowrap), así que en pantallas angostas
+     pasa a su propia fila en vez de desbordar. */
+  @media (max-width:560px){
+    .qty-row{flex-wrap:wrap}
+    .qty-row>.btn{flex:1 1 100%;min-width:0}
+  }
+  .trust{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-top:20px}
+  .tline{background:var(--panel);padding:13px 16px;display:flex;align-items:center;gap:13px;font-size:13px;transition:background .3s}
+  a.tline:hover{background:var(--raise)}
+  .tline svg{width:18px;height:18px;color:var(--volt);flex-shrink:0}
+  .tline b{font-weight:600}
+  .tline span span{color:var(--mute);display:block;font-size:12px}
+  .tline .arw{margin-left:auto;width:13px;height:13px;color:var(--mute-2);flex-shrink:0}
+  .pays-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .pays-row span{padding:5px 9px;border:1px solid var(--line-2);border-radius:var(--r-xs);font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--mute-2)}
+
+  .detail{margin-top:clamp(40px,5vw,72px)}
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:14px 20px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+  .tab[aria-selected="true"]{color:var(--volt);border-color:var(--volt)}
+  .tab:hover{color:var(--paper)}
+  .panel{padding-top:clamp(24px,3vw,38px);display:none}
+  .panel.on{display:block}
+  .panel h3{font-family:Archivo,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 14px}
+  .panel p{margin:0 0 14px;color:var(--mute);max-width:70ch;line-height:1.75}
+  .spec-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+  table.specs{width:100%;border-collapse:collapse;min-width:420px}
+  table.specs th,table.specs td{padding:12px 18px;text-align:left;font-size:13.5px;border-bottom:1px solid var(--line)}
+  table.specs tr:last-child th,table.specs tr:last-child td{border-bottom:0}
+  table.specs th{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-2);width:42%;background:var(--panel);vertical-align:top}
+  table.specs td{color:var(--paper);font-variant-numeric:tabular-nums}
+  table.specs tbody tr:hover td,table.specs tbody tr:hover th{background:var(--raise)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tags a{padding:6px 13px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:12.5px;color:var(--mute);transition:border-color .3s,color .3s,background .3s}
+  .tags a:hover{border-color:var(--volt);color:var(--volt);background:var(--volt-dim)}
+
+  .rel{margin-top:clamp(44px,6vw,84px)}
+  .rel-head{margin-bottom:22px}
+  .rel-head h2{font-size:clamp(22px,3vw,34px)}
+
+  .buybar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:rgba(9,9,10,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line-2);padding:10px var(--gut);display:none;align-items:center;gap:12px;transform:translateY(102%);transition:transform .35s var(--ease-out)}
+  .buybar.show{transform:none}
+  .buybar .bb-t{flex-shrink:0;font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:13px;color:var(--volt);line-height:1.2}
+  .buybar .bb-t small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;text-transform:none;font-size:11px;color:var(--mute-2)}
+  .buybar .btn{flex:1;padding:13px 16px}
+  @media (max-width:1000px){.buybar{display:flex}}
+  @media (min-width:1001px){.ft-bot{padding-bottom:28px}}
+  .ft{margin-top:clamp(48px,6vw,90px)}
+  @media (max-width:1000px){.ft-bot{padding-bottom:100px}}
+  /* Un solo boton primario: los otros dos bajan a enlace de texto
+     para no competir en el momento de decision. */
+  .cta-alt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px}
+  .cta-alt a{text-decoration:underline;text-underline-offset:3px}
+  .cta-alt span{opacity:.4}
+  /* Caja de precio cuando el producto lo tiene publicado */
+  .pricebox{border:1px solid var(--line-2);border-radius:var(--r-md);padding:20px;margin-bottom:14px}
+  .pb-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .pb-now{font-size:clamp(30px,4vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+  .pb-was{font-size:15px;text-decoration:line-through;font-variant-numeric:tabular-nums;color:var(--mute)}
+  .pb-off{font-size:12px;padding:3px 9px;border-radius:4px;background:var(--hot);color:#fff}
+  .pb-note{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
+  .p-stock{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:16px}
+  .p-stock .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0}
+  .p-stock .dot.low{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute)}
+  .p-stock span{color:var(--mute)}
+  .pb-now{font-family:Archivo,sans-serif;font-weight:800;color:var(--paper)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="util">
+  <div class="wide util-in">
+    <a href="tel:+51936765053"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 3.5h3l1.5 3.8-2 1.4a12.4 12.4 0 0 0 6.6 6.6l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A17.4 17.4 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>+51 936 765 053</a>
+    <span class="sep hide-sm"></span>
+    <span class="horario"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Lun a Sáb · 11:00 a.m. – 6:00 p.m.</span>
+    <div class="right">
+      <a class="hide-sm" href="index.html">Inicio</a>
+      <a class="hide-sm" href="index.html#asesoria">Contacto</a>
+      <a href="checkout.html">Mi cotización</a>
+    </div>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wide hdr-in">
+    <a class="logo" href="index.html" aria-label="Suono Master — inicio">
+      <img src="assets/img/sm_suono2.png" alt="Suono Master" width="460" height="192">
+    </a>
+    <form class="search" role="search">
+      <svg class="mag" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Busca por producto, marca o modelo…" aria-label="Buscar en el catálogo">
+      <button class="go" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <div class="acts">
+      <button class="ibtn" data-open-quote aria-label="Ver mi cotización">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="badge num" data-quote-count hidden>0</span>
+      </button>
+      <button class="ibtn burger" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<nav class="catbar" aria-label="Categorías"><div class="wide catbar-in" id="catbar"></div></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú"><div id="drawerBody"></div></aside>
+
+<aside class="quote" id="quote" aria-label="Mi cotización">
+  <div class="q-head">
+    <h2>Mi cotización</h2>
+    <button class="ibtn" id="qClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="q-body" id="qBody"></div>
+  <div class="q-foot" id="qFoot">
+    <div id="qResumen" hidden></div>
+    <div class="no-price" style="margin-bottom:4px">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+      <span>Los precios se confirman en la cotización, según stock y condiciones de entrega.</span>
+    </div>
+    <a class="btn btn-volt btn-block" href="checkout.html">Solicitar cotización</a>
+    <a class="btn btn-ghost btn-block" id="qWa" href="https://wa.me/51936765053" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  </div>
+</aside>
+
+<nav class="crumb" aria-label="Ruta de navegación"><div class="wide crumb-in" id="crumb"></div></nav>
+
+<main id="main">
+  <div class="wide pdp">
+    <div class="pdp-top">
+      <div class="gal">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage" id="stage">
+          <img id="stageImg" src="" alt="" fetchpriority="high">
+          <span class="hint">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4M11 8.5v5M8.5 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Clic para ampliar
+          </span>
+        </div>
+      </div>
+
+      <div class="buy">
+        <span class="p-brand" id="pBrand"></span>
+        <h1 class="p-title" id="pTitle"></h1>
+        <div class="p-meta" id="pMeta"></div>
+
+        <div class="askbox">
+          <span class="t">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Precio a cotizar
+          </span>
+          <p>Agrégalo a tu cotización y te enviamos precio, stock y tiempo de entrega el mismo día. Sin compromiso.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Precio según cantidad y forma de pago</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Te confirmamos disponibilidad real</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Incluye asesoría técnica sin costo</li>
+          </ul>
+        </div>
+
+        <div class="qty-row">
+          <div class="qty qty-lg">
+            <button type="button" id="qMinus" aria-label="Quitar uno"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <input type="number" id="qty" value="1" min="1" max="99" aria-label="Cantidad">
+            <button type="button" id="qPlus" aria-label="Agregar uno"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+          <button class="btn btn-volt btn-lg" style="flex:1" type="button" id="addBtn" data-qty-from="#qty">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Agregar a mi cotización
+          </button>
+        </div>
+        <p class="cta-alt">
+          <a href="checkout.html">Ver mi cotización</a>
+          <span aria-hidden="true">·</span>
+          <a id="waBtn" href="https://wa.me/51936765053" target="_blank" rel="noopener">Consultar con un asesor</a>
+        </p>
+
+        <div class="trust">
+          <a class="tline" href="#">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v6.2c0 4.9-3.4 8.6-8 9.8-4.6-1.2-8-4.9-8-9.8V6l8-3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12 2.3 2.3L15.6 9.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b id="tOrig">Producto original</b><span>Somos distribuidores oficiales</span></span>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="tline" href="#">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h11v9H4z" stroke="currentColor" stroke-width="1.6"/><path d="M15 9.5h3.2l2.3 2.8v3.2H15V9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="1.9" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.9" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span><b>Envíos a todo el Perú</b><span>Consulta cobertura y tiempos</span></span>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="tline" href="#">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 12A8.5 8.5 0 0 1 6 18.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 12A8.5 8.5 0 0 1 18 5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 2.4v3.4h-3.4M6 21.6v-3.4h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>Garantía y posventa</b><span>Revisa nuestra política de garantía</span></span>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="tline">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.5s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.3" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span><b>Retíralo en tienda</b><span>Jr. Paruro 1401, Tienda 227 · Lima</span></span>
+          </div>
+        </div>
+
+        <div class="pays-row">
+          <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Diners</span>
+          <span>Yape</span><span>Plin</span><span>Transferencia</span><span>BBVA Powerpay</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="detail">
+      <div class="tabs" role="tablist" aria-label="Detalle del producto" id="tabs"></div>
+      <div id="panels"></div>
+    </section>
+
+    <section class="rel">
+      <div class="rel-head">
+        <p class="eyebrow"><span class="faders" aria-hidden="true"><i></i><i></i><i></i></span> También te puede servir</p>
+        <h2 class="dsp">Productos relacionados</h2>
+      </div>
+      <div class="pgrid" id="rel"></div>
+    </section>
+  </div>
+
+  <footer class="ft" id="footer"></footer>
+</main>
+
+<div class="buybar" id="buybar">
+  <div class="bb-t">Precio a cotizar<small>Respuesta el mismo día</small></div>
+  <button class="btn btn-volt" type="button" id="addBtn2" data-qty-from="#qty">Agregar a cotización</button>
+</div>
+
+<script src="assets/catalogo.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var A = window.SuonoApp, S = window.SUONO;
+  var $ = A.$, $$ = A.$$, esc = A.esc;
+
+  /* id desde ?id= o #id= (el fragmento permite enlazar entre artifacts) */
+  var id = new URLSearchParams(location.search).get('id') ||
+           (location.hash.match(/id=([a-z0-9]+)/i) || [])[1];
+  var p = A.byId[id] || S.PRODUCTOS[0];
+  var ficha = S.FICHAS[p.id];
+
+  document.title = p.n + ' — Suono Master';
+
+  /* ---------- Galería ---------- */
+  var imgs = [p.img].concat(p.img2 ? [p.img2] : []);
+  $('#thumbs').innerHTML = imgs.length > 1 ? imgs.map(function (u, k) {
+    return '<button class="thumb" type="button" aria-current="' + (k === 0) + '" data-img="' + u + '" aria-label="Imagen ' + (k + 1) + '"><img src="' + u + '" alt=""></button>';
+  }).join('') : '';
+  if (imgs.length < 2) $('.gal').style.gridTemplateColumns = '1fr';
+
+  var stage = $('#stage'), simg = $('#stageImg');
+  simg.src = imgs[0];
+  simg.alt = p.n;
+
+  $$('.thumb').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.thumb').forEach(function (x) { x.setAttribute('aria-current', 'false'); });
+      t.setAttribute('aria-current', 'true');
+      simg.style.opacity = '0';
+      setTimeout(function () { simg.src = t.dataset.img; simg.style.opacity = '1'; }, 160);
+      stage.classList.remove('zoom');
+    });
+  });
+  stage.addEventListener('click', function () {
+    stage.classList.toggle('zoom');
+    stage.style.cursor = stage.classList.contains('zoom') ? 'zoom-out' : 'zoom-in';
+  });
+  stage.addEventListener('mousemove', function (e) {
+    if (!stage.classList.contains('zoom')) return;
+    var r = stage.getBoundingClientRect();
+    simg.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+  });
+
+  /* ---------- Cabecera ---------- */
+  $('#pBrand').textContent = p.m;
+  $('#pTitle').textContent = p.n;
+  $('#pMeta').innerHTML =
+    (ficha && ficha.sku ? '<span class="sku">SKU: ' + esc(ficha.sku) + '</span><span class="sep"></span>' : '') +
+    '<a href="categoria.html?g=' + encodeURIComponent(p.g) + '&s=' + encodeURIComponent(p.s) + '" style="color:var(--mute)">' + esc(p.s) + '</a>';
+  $('#tOrig').textContent = 'Producto original ' + p.m;
+  $('#addBtn').dataset.add = p.id;
+  $('#addBtn2').dataset.add = p.id;
+  $('#waBtn').href = A.WA + encodeURIComponent('Hola, tengo una consulta sobre: ' + p.n);
+
+  /* --- Precio, disponibilidad y datos estructurados --- */
+  var conPrecio = typeof p.p === 'number';
+  var caja = $('.askbox');
+  if (conPrecio) {
+    caja.className = 'pricebox';
+    caja.innerHTML =
+      '<div class="pb-row">' +
+        '<span class="pb-now">' + A.sol(p.p) + '</span>' +
+        (p.pa ? '<span class="pb-was">' + A.sol(p.pa) + '</span>' : '') +
+        (p.off ? '<span class="pb-off">-' + p.off + '%</span>' : '') +
+      '</div>' +
+      '<p class="pb-note">Precio con IGV incluido. Consulta opciones de pago en cuotas al finalizar.</p>';
+    $('#addBtn').innerHTML = '' + A.IC.cart + 'Añadir al carrito' + '';
+    if ($('#addBtn2')) $('#addBtn2').textContent = 'Añadir al carrito';
+  } else {
+    var nota = caja.querySelector('p');
+    if (nota) nota.textContent = 'Agrégalo a tu cotización y te enviamos precio, stock y tiempo de entrega. ' + A.cuandoRespondemos() + ' Sin compromiso.';
+  }
+
+  var dispo = document.createElement('div');
+  dispo.className = 'p-stock';
+  dispo.innerHTML = conPrecio
+    ? '<i class="dot"></i><b>En stock</b> <span>· Listo para despacho</span>'
+    : '<i class="dot low"></i><b>Consultar disponibilidad</b> <span>· Te confirmamos al cotizar</span>';
+  caja.after(dispo);
+
+  var ld = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: p.n, brand: { '@type': 'Brand', name: p.m },
+    category: p.g + ' > ' + p.s, image: p.img,
+    offers: {
+      '@type': 'Offer', priceCurrency: 'PEN',
+      availability: conPrecio ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      seller: { '@type': 'Organization', name: 'Suono Master' }
+    }
+  };
+  if (ficha && ficha.sku) ld.sku = ficha.sku;
+  if (ficha && ficha.desc) ld.description = ficha.desc;
+  if (conPrecio) ld.offers.price = p.p.toFixed(2);
+  var sc = document.createElement('script');
+  sc.type = 'application/ld+json';
+  sc.textContent = JSON.stringify(ld);
+  document.head.appendChild(sc);
+
+
+  /* Miga */
+  var sep = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2 8.5 6l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#crumb').innerHTML = '<a href="index.html">Inicio</a>' + sep +
+    '<a href="categoria.html?g=' + encodeURIComponent(p.g) + '">' + esc(p.g) + '</a>' + sep +
+    '<a href="categoria.html?g=' + encodeURIComponent(p.g) + '&s=' + encodeURIComponent(p.s) + '">' + esc(p.s) + '</a>' + sep +
+    '<span class="cur">' + esc(p.n.split('|')[0].trim()) + '</span>';
+
+  /* ---------- Cantidad ---------- */
+  var q = $('#qty');
+  var clamp = function (v) { return Math.max(1, Math.min(99, v || 1)); };
+  $('#qMinus').addEventListener('click', function () { q.value = clamp(+q.value - 1); });
+  $('#qPlus').addEventListener('click', function () { q.value = clamp(+q.value + 1); });
+  q.addEventListener('change', function () { q.value = clamp(+q.value); });
+
+  /* ---------- Pestañas ---------- */
+  var paneles = [];
+  paneles.push(['Descripción',
+    (ficha && ficha.desc ? '<p>' + esc(ficha.desc) + '</p>' :
+      '<p>' + esc(p.n) + '. Equipo de la línea ' + esc(p.m) + ' dentro de nuestra categoría de ' + esc(p.s).toLowerCase() + '.</p>' +
+      '<p style="color:var(--mute-2)">La descripción ampliada de este modelo aún no está publicada. Escríbenos y te enviamos la información completa del fabricante.</p>') +
+    (ficha && ficha.tags ? '<div class="tags">' + ficha.tags.map(function (t) {
+      return '<a href="categoria.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
+    }).join('') + '</div>' : '')
+  ]);
+
+  paneles.push(['Especificaciones',
+    ficha && ficha.specs
+      ? '<div class="spec-wrap"><table class="specs"><tbody>' + ficha.specs.map(function (r) {
+          return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p>Las especificaciones técnicas de este modelo aún no están publicadas en nuestra web. Te las enviamos por WhatsApp en el momento, junto con la cotización.</p>' +
+        '<a class="btn btn-wa" href="' + A.WA + encodeURIComponent('Hola, ¿me pueden enviar las especificaciones técnicas de: ' + p.n) + '" target="_blank" rel="noopener">Pedir especificaciones</a>'
+  ]);
+
+  paneles.push(['Envíos y garantía',
+    '<h3>Envíos</h3><p>Realizamos envíos a todo el Perú. La cobertura, el costo y los tiempos de entrega dependen del destino y se confirman en tu cotización. También puedes recoger tu pedido sin costo en nuestra tienda de Jr. Paruro 1401, Tienda 227 (2do piso), Galería Shopping Center, de lunes a sábado de 11:00 a.m. a 6:00 p.m.</p>' +
+    '<h3>Garantía</h3><p>Como distribuidores oficiales, todos nuestros equipos cuentan con garantía del fabricante y soporte posventa. Los plazos y condiciones están detallados en nuestra política de garantía de productos.</p>' +
+    '<h3>Cambios y devoluciones</h3><p>Si necesitas cambiar o devolver un producto, revisa las condiciones en nuestra política de devoluciones y cambios, o escríbenos y te guiamos en el proceso.</p>'
+  ]);
+
+  $('#tabs').innerHTML = paneles.map(function (t, i) {
+    return '<button class="tab" role="tab" aria-selected="' + (i === 0) + '" aria-controls="pane' + i + '" id="tab' + i + '">' + esc(t[0]) + '</button>';
+  }).join('');
+  $('#panels').innerHTML = paneles.map(function (t, i) {
+    return '<div class="panel' + (i === 0 ? ' on' : '') + '" id="pane' + i + '" role="tabpanel" aria-labelledby="tab' + i + '">' + t[1] + '</div>';
+  }).join('');
+
+  var tabs = $$('.tab');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      $$('.panel').forEach(function (x) { x.classList.remove('on'); });
+      t.setAttribute('aria-selected', 'true');
+      $('#' + t.getAttribute('aria-controls')).classList.add('on');
+    });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); n.click();
+    });
+  });
+
+  /* ---------- Relacionados: misma subcategoría, luego mismo grupo ---------- */
+  var rel = S.PRODUCTOS.filter(function (x) { return x.id !== p.id && x.s === p.s; });
+  if (rel.length < 5) {
+    rel = rel.concat(S.PRODUCTOS.filter(function (x) {
+      return x.id !== p.id && x.g === p.g && rel.indexOf(x) < 0;
+    }));
+  }
+  if (rel.length < 5) {
+    rel = rel.concat(S.PRODUCTOS.filter(function (x) { return x.id !== p.id && rel.indexOf(x) < 0; }));
+  }
+  $('#rel').innerHTML = rel.slice(0, 5).map(function (x) { return A.card(x); }).join('');
+
+  /* ---------- Barra fija en móvil ---------- */
+  var bar = $('#buybar'), anchor = $('#addBtn');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); });
+    }, { threshold: 0 }).observe(anchor);
+  }
+});
+</script>
+</body>
+</html>

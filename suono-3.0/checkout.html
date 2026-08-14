@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar cotización — Suono Master</title>
+<meta name="description" content="Envía tu lista de equipos y recibe precios, stock y tiempos de entrega el mismo día.">
+<link rel="stylesheet" href="assets/suono3.css">
+<style>
+  .co{padding-block:clamp(26px,3.5vw,48px) clamp(56px,7vw,96px)}
+  .co-head{margin-bottom:clamp(24px,3vw,38px)}
+  .co-head h1{font-size:clamp(28px,4.4vw,50px)}
+  .co-head p{margin:12px 0 0;color:var(--ink-2);max-width:60ch}
+
+  /* Pasos */
+  .steps{display:flex;align-items:center;gap:0;margin-bottom:clamp(26px,3.4vw,42px);flex-wrap:wrap}
+  .step{display:flex;align-items:center;gap:10px;padding-right:14px}
+  .step .n{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+    border:1px solid var(--line-2);font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);
+    transition:background .3s,color .3s,border-color .3s;
+  }
+  .step .t{font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+  .step[data-on="true"] .n{background:var(--volt);border-color:var(--volt);color:#000}
+  .step[data-on="true"] .t{color:var(--ink)}
+  .step[data-done="true"] .n{background:transparent;border-color:var(--volt);color:var(--volt)}
+  .step[data-done="true"] .t{color:var(--ink-2)}
+  .step .bar{width:clamp(18px,4vw,54px);height:1px;background:var(--line-2);margin-left:4px}
+  .step:last-child .bar{display:none}
+  @media (max-width:620px){.step .t{display:none}.step{padding-right:8px}}
+
+  .co-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:clamp(22px,3vw,44px);align-items:start}
+  @media (max-width:920px){.co-grid{grid-template-columns:1fr}}
+
+  .box{border:1px solid var(--line);border-radius:var(--r-md);background:var(--white)}
+  .box-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .box-h h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:-.01em;margin:0}
+  .box-b{padding:6px 20px 18px}
+
+  /* Líneas de la cotización */
+  .crow{display:flex;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .crow:last-child{border-bottom:0}
+  .crow .im{width:76px;height:76px;background:#fff;border-radius:var(--r-xs);flex-shrink:0;padding:7px}
+  .crow .im img{width:100%;height:100%;object-fit:contain}
+  .crow .info{flex:1;min-width:0}
+  .crow .b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
+  .crow .n{font-size:13.5px;line-height:1.45;margin:3px 0 4px}
+  .crow .n a:hover{color:var(--volt)}
+  .crow .c{font-size:11.5px;color:var(--mute);margin-bottom:9px}
+  .crow .foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .crow .del{margin-left:auto;color:var(--mute);width:30px;height:30px;display:grid;place-items:center;border-radius:var(--r-xs);transition:color .25s,background .25s}
+  .crow .del:hover{color:#FF5C38;background:rgba(255,92,56,.1)}
+  .crow .del svg{width:15px;height:15px}
+
+  /* Formulario */
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px}
+  @media (max-width:560px){.fields{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .field label .req{color:var(--volt)}
+  .field input,.field select,.field textarea{
+    background:var(--bone-2);border:1px solid var(--line-2);border-radius:var(--r-sm);
+    padding:12px 14px;color:var(--ink);outline:none;font-size:14px;width:100%;
+    transition:border-color .25s var(--ease),background .25s;
+  }
+  .field textarea{resize:vertical;min-height:92px}
+  .field input::placeholder,.field textarea::placeholder{color:var(--mute)}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--volt);background:var(--bone-2)}
+  .field select{
+    appearance:none;cursor:pointer;padding-right:34px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.5 6 8.5l4-4' stroke='%238B8B93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:11px;
+  }
+  .field .err{font-size:11.5px;color:#FF5C38;display:none}
+  .field.bad input,.field.bad select{border-color:#FF5C38}
+  .field.bad .err{display:block}
+
+  /* Opciones de entrega */
+  .opts{display:grid;gap:10px;padding-top:14px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;padding:15px;cursor:pointer;
+    border:1px solid var(--line-2);border-radius:var(--r-sm);transition:border-color .25s,background .25s;
+  }
+  .opt:hover{border-color:var(--mute)}
+  .opt input{
+    appearance:none;width:17px;height:17px;border-radius:50%;flex-shrink:0;margin-top:2px;
+    border:1px solid var(--line-2);position:relative;cursor:pointer;transition:border-color .25s;
+  }
+  .opt input:checked{border-color:var(--volt);border-width:5px}
+  .opt:has(input:checked){border-color:var(--volt);background:rgba(235,190,0,.18)}
+  .opt b{display:block;font-size:13.5px;font-weight:600}
+  .opt span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+
+  .check{display:flex;align-items:flex-start;gap:11px;font-size:12.5px;color:var(--ink-2);margin-top:16px;cursor:pointer}
+  .check input{
+    appearance:none;width:17px;height:17px;flex-shrink:0;margin-top:1px;border:1px solid var(--line-2);
+    border-radius:var(--r-xs);position:relative;cursor:pointer;transition:background .25s,border-color .25s;
+  }
+  .check input:checked{background:var(--volt);border-color:var(--volt)}
+  .check input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .check a{color:var(--volt);text-decoration:underline;text-underline-offset:3px}
+
+  /* Resumen lateral */
+  .side{position:sticky;top:100px;display:grid;gap:12px}
+  @media (max-width:920px){.side{position:static}}
+  .sum-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .sum-line:last-of-type{border-bottom:0}
+  .sum-line span:first-child{color:var(--ink-2)}
+  .sum-line b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+  .mini{display:flex;gap:10px;align-items:center;padding:8px 0}
+  .mini .im{width:44px;height:44px;background:#fff;border-radius:var(--r-xs);padding:4px;flex-shrink:0}
+  .mini .im img{width:100%;height:100%;object-fit:contain}
+  .mini .n{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mini .q{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--volt);flex-shrink:0}
+
+  /* Confirmación */
+  .done{text-align:center;padding:clamp(40px,6vw,80px) 20px;max-width:640px;margin-inline:auto}
+  .done .ico{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:0 auto 24px;background:rgba(235,190,0,.18);border:1px solid rgba(235,190,0,.4)}
+  .done .ico svg{width:36px;height:36px;color:var(--volt)}
+  .done h1{font-size:clamp(26px,4vw,44px);margin-bottom:14px}
+  .done p{color:var(--ink-2);margin:0 auto 10px;max-width:52ch}
+  .code{
+    display:inline-flex;align-items:center;gap:10px;margin:20px 0 26px;padding:12px 20px;
+    border:1px dashed var(--line-2);border-radius:var(--r-sm);font-family:"IBM Plex Mono",monospace;font-size:15px;
+  }
+  .code b{color:var(--volt);letter-spacing:.06em}
+  .done-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .done-list{text-align:left;border:1px solid var(--line);border-radius:var(--r-md);background:var(--white);padding:18px 20px;margin-top:32px}
+  .done-list h3{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--volt);margin:0 0 14px}
+
+  .empty-co{border:1px dashed var(--line-2);border-radius:var(--r-md);padding:clamp(40px,6vw,72px) 24px;text-align:center;color:var(--ink-2)}
+  .empty-co svg{width:46px;height:46px;color:var(--mute);margin:0 auto 18px}
+  .empty-co h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;color:var(--ink);margin:0 0 10px}
+  .err-envio{margin:14px 0 0;padding:11px 14px;border-radius:var(--r-sm);font-size:13px;
+    background:rgba(196,52,26,.1);border:1px solid rgba(196,52,26,.35);color:var(--hot)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="announce">
+  <div class="wide announce-in">
+    <div class="marquee"><div class="marquee-track" id="mq">
+      <span>Distribuidores oficiales de las mejores marcas</span>
+      <span>Asesoría técnica sin costo</span>
+      <span>Cotización el mismo día</span>
+      <span>Envíos a todo el Perú</span>
+    </div></div>
+    <nav class="announce-links" aria-label="Enlaces de utilidad">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#asesoria">Contacto</a>
+      <a href="checkout.html">Mi cotización</a>
+    </nav>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wide header-in">
+    <a class="logo" href="index.html" aria-label="Suono Master — inicio">
+      <img src="assets/img/sm_suono2.png" alt="Suono Master" width="460" height="192">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+    <div class="actions">
+      <button class="icon-btn" id="openSearch" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" data-open-quote aria-label="Ver mi cotización">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="badge num" data-quote-count hidden>0</span>
+      </button>
+      <button class="icon-btn burger" id="openMenu" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="Buscar">
+  <button class="icon-btn search-close" id="closeSearch" aria-label="Cerrar búsqueda">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <div class="search-box">
+    <form class="search-field" role="search">
+      <svg viewBox="0 0 24 24" fill="none" width="26" height="26" style="color:var(--volt);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="¿Qué equipo buscas?" aria-label="Buscar productos">
+    </form>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú"><div id="drawerBody"></div></aside>
+
+<aside class="quote" id="quote" aria-label="Mi cotización">
+  <div class="q-head">
+    <h2>Mi cotización</h2>
+    <button class="icon-btn" id="qClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="q-body" id="qBody"></div>
+  <div class="q-foot" id="qFoot">
+    <div id="qResumen" hidden></div>
+    <div class="no-price">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+      <span>Los precios se confirman en la cotización, según stock y condiciones de entrega.</span>
+    </div>
+    <a class="btn btn-volt btn-block" href="checkout.html"><span>Solicitar cotización</span></a>
+    <a class="btn btn-ghost btn-block" id="qWa" href="https://wa.me/51936765053" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+  </div>
+</aside>
+
+<main id="main">
+  <div class="wide co">
+
+    <div id="flow">
+      <div class="co-head">
+        <p class="eyebrow"><span class="faders" aria-hidden="true"><i></i><i></i><i></i></span> Solicitud de cotización</p>
+        <h1 class="display">Pide tu cotización</h1>
+        <p>Revisa tu lista, déjanos tus datos y te respondemos con precios, stock y tiempos de entrega. <span id="dCuando"></span> Normalmente el mismo día.</p>
+      </div>
+
+      <div class="steps" id="steps">
+        <div class="step" data-step="1"><span class="n num">1</span><span class="t">Tu lista</span><span class="bar"></span></div>
+        <div class="step" data-step="2"><span class="n num">2</span><span class="t">Tus datos</span><span class="bar"></span></div>
+        <div class="step" data-step="3"><span class="n num">3</span><span class="t">Enviado</span><span class="bar"></span></div>
+      </div>
+
+      <div class="co-grid">
+        <div>
+          <!-- Paso 1 -->
+          <section class="box" id="paso1">
+            <div class="box-h">
+              <h2>Tu lista de equipos</h2>
+              <button class="link-more" type="button" id="clearAll" style="color:var(--mute)">Vaciar</button>
+            </div>
+            <div class="box-b" id="lista"></div>
+          </section>
+
+          <!-- Paso 2 -->
+          <section class="box" id="paso2" hidden style="margin-top:14px">
+            <div class="box-h"><h2>Tus datos</h2></div>
+            <div class="box-b">
+              <form id="form" novalidate>
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-nom">Nombre y apellido <span class="req">*</span></label>
+                    <input id="f-nom" name="nombre" autocomplete="name" placeholder="Ej. Juan Pérez" required>
+                    <span class="err">Escribe tu nombre para poder responderte.</span>
+                  </div>
+                  <div class="field">
+                    <label for="f-tel">Teléfono / WhatsApp <span class="req">*</span></label>
+                    <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 999 888 777" required>
+                    <span class="err">Necesitamos un número de 9 dígitos para contactarte.</span>
+                  </div>
+                  <div class="field full">
+                    <label for="f-mail">Correo electrónico <span class="req">*</span></label>
+                    <input id="f-mail" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+                    <span class="err">Revisa que el correo esté bien escrito.</span>
+                  </div>
+                  <div class="field">
+                    <label for="f-tipo">Tipo de cliente</label>
+                    <select id="f-tipo" name="tipo">
+                      <option>Persona natural</option>
+                      <option>Empresa (con RUC)</option>
+                      <option>Institución educativa</option>
+                      <option>Iglesia / organización</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-doc">RUC o DNI <span style="color:var(--mute)">(opcional)</span></label>
+                    <input id="f-doc" name="documento" inputmode="numeric" placeholder="Para emitir comprobante">
+                  </div>
+                </div>
+
+                <div class="opts">
+                  <label class="opt">
+                    <input type="radio" name="entrega" value="Recojo en tienda" checked>
+                    <span><b>Recojo en tienda</b><span>Jr. Paruro 1401, Tienda 227 (2do piso) · Lun a Sáb 11:00 – 18:00</span></span>
+                  </label>
+                  <label class="opt">
+                    <input type="radio" name="entrega" value="Envío a domicilio">
+                    <span><b>Envío a domicilio</b><span>A todo el Perú. El costo y el plazo se confirman en la cotización.</span></span>
+                  </label>
+                </div>
+
+                <div class="fields" id="envioCampos" hidden>
+                  <div class="field">
+                    <label for="f-dep">Departamento</label>
+                    <input id="f-dep" name="departamento" placeholder="Ej. Lima">
+                  </div>
+                  <div class="field">
+                    <label for="f-dis">Distrito / provincia</label>
+                    <input id="f-dis" name="distrito" placeholder="Ej. Miraflores">
+                  </div>
+                </div>
+
+                <div class="fields">
+                  <div class="field full">
+                    <label for="f-msg">¿Algo que debamos saber? <span style="color:var(--mute)">(opcional)</span></label>
+                    <textarea id="f-msg" name="mensaje" placeholder="Para qué lo vas a usar, si necesitas instalación, fecha del evento…"></textarea>
+                  </div>
+                </div>
+
+                <label class="check">
+                  <input type="checkbox" id="f-ok" required>
+                  <span>Acepto que Suono Master use mis datos para responder esta solicitud, según su <a href="#">política de privacidad</a>. <span class="req" style="color:var(--volt)">*</span></span>
+                </label>
+                <span class="err" id="okErr" style="display:none;font-size:11.5px;color:#FF5C38;margin-top:6px">Necesitamos tu autorización para poder contactarte.</span>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- Resumen -->
+        <aside class="side">
+          <div class="box">
+            <div class="box-h"><h2>Resumen</h2></div>
+            <div class="box-b">
+              <div id="mini"></div>
+              <div class="sum-line" style="border-top:1px solid var(--line);margin-top:10px;padding-top:12px">
+                <span>Equipos distintos</span><b class="num" id="sKinds">0</b>
+              </div>
+              <div class="sum-line"><span>Unidades en total</span><b class="num" id="sUnits">0</b></div>
+              <div class="sum-line" id="sSubLine" hidden><span>Subtotal con precio</span><b class="num" id="sSub">—</b></div>
+              <div class="sum-line" id="sPendLine" hidden><span>Por cotizar</span><b id="sPend">—</b></div>
+              <div class="no-price" style="margin-top:14px">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+                <span id="avisoCobro">Esta solicitud <b>no genera ningún cobro</b>. Confirmamos precios y disponibilidad antes de que decidas.</span>
+              </div>
+              <p class="err-envio" id="envioErr" hidden></p>
+              <button class="btn btn-volt btn-block" type="button" id="next" style="margin-top:16px">Continuar</button>
+              <button class="btn btn-ghost btn-block" type="button" id="back" hidden style="margin-top:9px"><span>Volver a la lista</span></button>
+              <a class="btn btn-ghost btn-block" href="categoria.html" id="keep" style="margin-top:9px"><span>Seguir agregando equipos</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Vacío -->
+    <div id="vacio" hidden>
+      <div class="empty-co">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h2>Tu cotización está vacía</h2>
+        <p style="margin:0 auto 22px;max-width:44ch">Agrega los equipos que te interesan y te enviamos precios, stock y tiempos de entrega el mismo día.</p>
+        <a class="btn btn-volt" href="categoria.html">Explorar el catálogo</a>
+      </div>
+    </div>
+
+    <!-- Confirmación -->
+    <div id="listo" hidden>
+      <div class="done">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h1 class="display">Solicitud enviada</h1>
+        <p>Gracias, <b id="dNom" style="color:var(--ink)"></b>. Recibimos tu lista y te vamos a responder al <b id="dTel" style="color:var(--ink)"></b> con precios, stock y tiempos de entrega. <span id="dCuando"></span></p>
+        <div class="code">Nº de solicitud <b id="dCode"></b></div>
+        <div class="done-cta">
+          <a class="btn btn-wa" id="dWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22.2l5.56-1.46a9.8 9.8 0 0 0 4.48 1.1h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.76 13.9c-.24.68-1.42 1.32-1.96 1.36-.5.05-.97.23-3.28-.68-2.77-1.09-4.53-3.92-4.67-4.1-.13-.18-1.11-1.48-1.11-2.83s.71-2 .96-2.28c.25-.27.55-.34.73-.34s.36 0 .52.01c.17 0 .39-.06.61.47.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.12.6-.07.16-.18.7-.81.88-1.09.18-.27.37-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+            Adelantar por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="categoria.html"><span>Seguir explorando</span></a>
+        </div>
+        <div class="done-list">
+          <h3>Lo que enviaste</h3>
+          <div id="dLista"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+</main>
+
+<script src="assets/catalogo.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var A = window.SuonoApp;
+  var $ = A.$, $$ = A.$$, esc = A.esc, Q = A.Quote;
+  var paso = 1;
+
+  function pintarLista() {
+    /* Tras enviar se vacía la lista a propósito: no debe reaparecer
+       el estado "cotización vacía" encima de la confirmación. */
+    if (paso === 3) return;
+    var items = Q.items;
+    $('#vacio').hidden = items.length > 0;
+    $('#flow').hidden = items.length === 0;
+    if (!items.length) return;
+
+    $('#lista').innerHTML = items.map(function (i) {
+      var p = A.byId[i.id];
+      return '<div class="crow" data-id="' + p.id + '">' +
+        '<span class="im"><img src="' + p.img + '" alt="" loading="lazy"></span>' +
+        '<div class="info">' +
+          '<span class="b">' + esc(p.m) + '</span>' +
+          '<div class="n"><a href="producto.html?id=' + p.id + '">' + esc(p.n) + '</a></div>' +
+          '<div class="c">' + esc(p.s) + '</div>' +
+          '<div class="foot">' +
+            '<span class="qty">' +
+              '<button type="button" data-act="dec" aria-label="Quitar uno">' + A.IC.minus + '</button>' +
+              '<input type="number" value="' + i.q + '" min="1" max="99" aria-label="Cantidad de ' + esc(p.n) + '">' +
+              '<button type="button" data-act="inc" aria-label="Agregar uno">' + A.IC.plus + '</button>' +
+            '</span>' +
+            '<button class="del" type="button" data-act="del" aria-label="Quitar ' + esc(p.n) + '">' + A.IC.trash + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    $('#mini').innerHTML = items.map(function (i) {
+      var p = A.byId[i.id];
+      return '<div class="mini">' +
+        '<span class="im"><img src="' + p.img + '" alt="" loading="lazy"></span>' +
+        '<span class="n">' + esc(p.n) + '</span>' +
+        '<span class="q num">×' + i.q + '</span>' +
+      '</div>';
+    }).join('');
+
+    $('#sKinds').textContent = items.length;
+    $('#sUnits').textContent = Q.count();
+    var res = Q.resumen();
+    $('#sSubLine').hidden = !res.conPrecio;
+    $('#sPendLine').hidden = !res.sinPrecio;
+    if (res.conPrecio) $('#sSub').textContent = A.sol(res.subtotal);
+    if (res.sinPrecio) $('#sPend').textContent = res.sinPrecio + ' equipo' + (res.sinPrecio > 1 ? 's' : '');
+  }
+
+  /* Ajustes de cantidad dentro del paso 1 */
+  $('#lista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var id = b.closest('.crow').dataset.id;
+    var inp = $('input', b.closest('.crow'));
+    if (b.dataset.act === 'inc') Q.set(id, +inp.value + 1);
+    if (b.dataset.act === 'dec') Q.set(id, +inp.value - 1);
+    if (b.dataset.act === 'del') Q.remove(id);
+  });
+  $('#lista').addEventListener('change', function (e) {
+    if (e.target.tagName !== 'INPUT') return;
+    Q.set(e.target.closest('.crow').dataset.id, +e.target.value);
+  });
+  $('#clearAll').addEventListener('click', function () { Q.clear(); });
+  window.addEventListener('suono:quote', pintarLista);
+
+  /* Entrega: mostrar campos sólo si es envío */
+  $$('input[name="entrega"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      $('#envioCampos').hidden = this.value !== 'Envío a domicilio';
+    });
+  });
+
+  /* Pasos */
+  function pintarPasos() {
+    $$('.step').forEach(function (s) {
+      var n = +s.dataset.step;
+      s.dataset.on = n === paso;
+      s.dataset.done = n < paso;
+    });
+    $('#paso1').hidden = paso !== 1;
+    $('#paso2').hidden = paso !== 2;
+    $('#back').hidden = paso !== 2;
+    $('#keep').hidden = paso !== 1;
+    $('#next').textContent = paso === 1 ? 'Continuar' : 'Enviar solicitud';
+  }
+
+  $('#next').addEventListener('click', function () {
+    if (paso === 1) { paso = 2; pintarPasos(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (validar()) enviar();
+  });
+  $('#back').addEventListener('click', function () { paso = 1; pintarPasos(); });
+
+  /* Validación */
+  function marcar(el, malo) {
+    el.closest('.field').classList.toggle('bad', malo);
+    return !malo;
+  }
+  function validar() {
+    var ok = true;
+    var nom = $('#f-nom'), tel = $('#f-tel'), mail = $('#f-mail'), acc = $('#f-ok');
+    ok = marcar(nom, nom.value.trim().length < 3) && ok;
+    ok = marcar(tel, tel.value.replace(/\D/g, '').length < 9) && ok;
+    ok = marcar(mail, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) && ok;
+    $('#okErr').style.display = acc.checked ? 'none' : 'block';
+    if (!acc.checked) ok = false;
+    if (!ok) {
+      var primero = $('.field.bad input') || acc;
+      primero.focus();
+      primero.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    return ok;
+  }
+  ['f-nom', 'f-tel', 'f-mail'].forEach(function (id) {
+    $('#' + id).addEventListener('input', function () { this.closest('.field').classList.remove('bad'); });
+  });
+  $('#f-ok').addEventListener('change', function () { if (this.checked) $('#okErr').style.display = 'none'; });
+
+  /* Envío (estático: no hay backend, se confirma en pantalla) */
+  function codigo() {
+    var s = 'SM-';
+    for (var i = 0; i < 5; i++) s += '0123456789'[Math.floor(Math.random() * 10)];
+    return s;
+  }
+
+  function enviar() {
+    /* Sin servidor no hay fallo real, pero el estado debe existir:
+       si algo falla, el usuario necesita saber qué hacer. */
+    if (!Q.items.length) {
+      $('#envioErr').hidden = false;
+      $('#envioErr').textContent = 'Tu lista quedó vacía. Agrega al menos un equipo antes de enviar.';
+      return;
+    }
+    var items = Q.items.slice();
+    var nom = $('#f-nom').value.trim();
+    var tel = $('#f-tel').value.trim();
+    var entrega = ($$('input[name="entrega"]').filter(function (r) { return r.checked; })[0] || {}).value || '';
+    var cod = codigo();
+
+    $('#dNom').textContent = nom.split(' ')[0];
+    $('#dTel').textContent = tel;
+    $('#dCode').textContent = cod;
+    if ($('#dCuando')) $('#dCuando').textContent = A.cuandoRespondemos();
+    $('#dLista').innerHTML = items.map(function (i) {
+      var p = A.byId[i.id];
+      return '<div class="mini">' +
+        '<span class="im"><img src="' + p.img + '" alt=""></span>' +
+        '<span class="n">' + esc(p.n) + '</span>' +
+        '<span class="q num">×' + i.q + '</span>' +
+      '</div>';
+    }).join('') +
+    '<div class="sum-line" style="margin-top:10px"><span>Entrega</span><b>' + esc(entrega) + '</b></div>';
+
+    var txt = 'Hola, envié la solicitud ' + cod + ' desde la web.\n\n' +
+      items.map(function (i, k) { return (k + 1) + '. ' + A.byId[i.id].n + ' — cantidad: ' + i.q; }).join('\n') +
+      '\n\nEntrega: ' + entrega + '\nNombre: ' + nom;
+    $('#dWa').href = A.WA + encodeURIComponent(txt);
+
+    paso = 3;
+    $('#flow').hidden = true;
+    $('#listo').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    Q.clear();
+  }
+
+  pintarLista();
+  pintarPasos();
+});
+</script>
+</body>
+</html>

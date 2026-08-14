@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo — Suono Master</title>
+<meta name="description" content="Explora el catálogo de Suono Master: parlantes, micrófonos, mixers, interfaces de audio, controladores DJ y más. Filtra por categoría y marca.">
+<link rel="stylesheet" href="assets/suono3.css">
+<style>
+  .crumb{border-bottom:1px solid var(--line);background:var(--white)}
+  .crumb-in{display:flex;align-items:center;gap:9px;height:46px;font-size:12.5px;color:var(--mute);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .crumb-in::-webkit-scrollbar{display:none}
+  .crumb-in a{color:var(--ink-2);transition:color .3s}
+  .crumb-in a:hover{color:var(--volt)}
+  .crumb-in svg{width:11px;height:11px;flex-shrink:0;opacity:.5}
+  .crumb-in .cur{color:var(--ink)}
+
+  .lhead{padding-block:clamp(26px,3.5vw,44px) clamp(18px,2.4vw,28px)}
+  .lhead h1{font-size:clamp(28px,4.6vw,52px)}
+  .lhead p{margin:12px 0 0;color:var(--ink-2);max-width:62ch}
+
+  .layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(20px,2.6vw,40px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
+  @media (max-width:960px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- Filtros ---------- */
+  .filters{position:sticky;top:100px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--white)}
+  @media (max-width:960px){
+    .filters{position:fixed;inset:0 0 0 auto;width:min(370px,90vw);z-index:92;border-radius:0;border:0;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .4s var(--ease-out);overflow-y:auto;top:0}
+    .filters.open{transform:none}
+  }
+  .f-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
+  .f-head h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em;margin:0}
+  .f-close{display:none}
+  @media (max-width:960px){.f-close{display:grid}}
+  .fgroup{border-bottom:1px solid var(--line)}
+  .fgroup:last-child{border-bottom:0}
+  .fgroup>button{
+    width:100%;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--volt);text-align:left;
+  }
+  .fgroup>button svg{width:10px;height:10px;opacity:.6;transition:transform .3s var(--ease)}
+  .fgroup>button[aria-expanded="false"] svg{transform:rotate(-90deg)}
+  .fbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--ease)}
+  .fgroup>button[aria-expanded="false"]+.fbody{grid-template-rows:0fr}
+  .fbody>div{overflow:hidden}
+  .fbody .inner{padding:0 18px 16px}
+  .fopt{
+    display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;
+    color:var(--ink-2);cursor:pointer;transition:color .25s;
+  }
+  .fopt:hover{color:var(--ink)}
+  .fopt input{
+    appearance:none;width:16px;height:16px;flex-shrink:0;border:1px solid var(--line-2);
+    border-radius:var(--r-xs);position:relative;cursor:pointer;transition:background .25s,border-color .25s;
+  }
+  .fopt input:checked{background:var(--volt);border-color:var(--volt)}
+  .fopt input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .fopt input:checked~span{color:var(--ink);font-weight:500}
+  .fopt .c{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute)}
+
+  /* ---------- Barra de resultados ---------- */
+  .rbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .rbar .count{font-size:13.5px;color:var(--ink-2)}
+  .rbar .count b{color:var(--ink);font-family:"IBM Plex Mono",monospace}
+  .rbar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .sel{
+    background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-sm);
+    padding:9px 32px 9px 12px;color:var(--ink);font-size:13px;outline:none;cursor:pointer;
+    appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.5 6 8.5l4-4' stroke='%238B8B93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center;background-size:11px;
+  }
+  .sel:focus{border-color:var(--volt)}
+  .fbtn{display:none}
+  @media (max-width:960px){.fbtn{display:inline-flex}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;
+    background:rgba(235,190,0,.18);border:1px solid rgba(235,190,0,.34);border-radius:var(--r-sm);
+    font-size:12.5px;color:var(--ink);
+  }
+  .chip button{display:grid;place-items:center;width:16px;height:16px;color:var(--volt);border-radius:var(--r-xs)}
+  .chip button:hover{background:rgba(235,190,0,.25)}
+  .chip svg{width:10px;height:10px}
+  .chips .clear{font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+  .chips .clear:hover{color:var(--volt)}
+
+  .empty{
+    border:1px dashed var(--line-2);border-radius:var(--r-md);padding:clamp(36px,5vw,64px) 24px;
+    text-align:center;color:var(--ink-2);
+  }
+  .empty svg{width:44px;height:44px;color:var(--mute);margin:0 auto 16px}
+  .empty h3{font-family:Archivo,sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;color:var(--ink);margin:0 0 8px}
+  /* En movil el panel tapa la rejilla: el conteo en vivo evita
+     que el usuario filtre a ciegas. */
+  .f-apply{display:none}
+  @media (max-width:960px){
+    .f-apply{display:block;position:sticky;bottom:0;padding:14px 18px;background:var(--ink-2,inherit);border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="announce">
+  <div class="wide announce-in">
+    <div class="marquee"><div class="marquee-track" id="mq">
+      <span>Distribuidores oficiales de las mejores marcas</span>
+      <span>Asesoría técnica sin costo</span>
+      <span>Cotización el mismo día</span>
+      <span>Envíos a todo el Perú</span>
+    </div></div>
+    <nav class="announce-links" aria-label="Enlaces de utilidad">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#asesoria">Contacto</a>
+      <a href="checkout.html">Mi cotización</a>
+    </nav>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wide header-in">
+    <a class="logo" href="index.html" aria-label="Suono Master — inicio">
+      <img src="assets/img/sm_suono2.png" alt="Suono Master" width="460" height="192">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+    <div class="actions">
+      <button class="icon-btn" id="openSearch" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" data-open-quote aria-label="Ver mi cotización">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="badge num" data-quote-count hidden>0</span>
+      </button>
+      <button class="icon-btn burger" id="openMenu" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="Buscar">
+  <button class="icon-btn search-close" id="closeSearch" aria-label="Cerrar búsqueda">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <div class="search-box">
+    <form class="search-field" role="search">
+      <svg viewBox="0 0 24 24" fill="none" width="26" height="26" style="color:var(--volt);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="¿Qué equipo buscas?" aria-label="Buscar productos">
+    </form>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú"><div id="drawerBody"></div></aside>
+
+<aside class="quote" id="quote" aria-label="Mi cotización">
+  <div class="q-head">
+    <h2>Mi cotización</h2>
+    <button class="icon-btn" id="qClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="q-body" id="qBody"></div>
+  <div class="q-foot" id="qFoot">
+    <div id="qResumen" hidden></div>
+    <div class="no-price">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+      <span>Los precios se confirman en la cotización, según stock y condiciones de entrega.</span>
+    </div>
+    <a class="btn btn-volt btn-block" href="checkout.html"><span>Solicitar cotización</span></a>
+    <a class="btn btn-ghost btn-block" id="qWa" href="https://wa.me/51936765053" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+  </div>
+</aside>
+
+<nav class="crumb" aria-label="Ruta de navegación">
+  <div class="wide crumb-in" id="crumb"></div>
+</nav>
+
+<main id="main">
+  <div class="wide">
+    <div class="lhead">
+      <h1 class="display" id="ltitle">Todo el catálogo</h1>
+      <p id="lsub">Equipos de audio profesional e instrumentos. Arma tu lista y te cotizamos el mismo día.</p>
+    </div>
+
+    <div class="layout">
+      <!-- ---------- Filtros ---------- -->
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="f-head">
+          <h2>Filtros</h2>
+          <button class="icon-btn f-close" id="fClose" aria-label="Cerrar filtros"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <div id="fGroups"></div>
+        <div class="f-apply">
+          <button class="btn btn-volt btn-block" type="button" id="fApply">
+            <span>Ver <b class="num" id="fApplyN">0</b> resultados</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ---------- Resultados ---------- -->
+      <div>
+        <div class="rbar">
+          <button class="btn btn-ghost fbtn" id="fOpen"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            Filtros <span id="fCount"></span></span></button>
+          <span class="count"><b class="num" id="rCount">0</b> productos</span>
+          <div class="right">
+            <label for="sort" style="font-size:12.5px;color:var(--mute)">Ordenar</label>
+            <select class="sel" id="sort" aria-label="Ordenar resultados">
+              <option value="rel">Relevancia</option>
+              <option value="az">Nombre A–Z</option>
+              <option value="za">Nombre Z–A</option>
+              <option value="marca">Marca</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" id="chips"></div>
+        <div class="no-price" style="margin-bottom:18px;max-width:min(760px,100%)">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+          <span><b>Trabajamos con cotización.</b> Agrega los equipos que te interesan y recibe precios, stock y tiempos de entrega el mismo día.</span>
+        </div>
+
+        <div class="pgrid" id="grid"></div>
+
+        <div class="empty" id="empty" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <h3>Sin resultados</h3>
+          <p style="margin:0 0 20px">No encontramos equipos con esos filtros. Prueba quitando alguno o escríbenos y lo buscamos por ti.</p>
+          <a class="btn btn-wa" href="https://wa.me/51936765053" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+</main>
+
+<a class="wa" href="https://wa.me/51936765053" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22.2l5.56-1.46a9.8 9.8 0 0 0 4.48 1.1h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.76 13.9c-.24.68-1.42 1.32-1.96 1.36-.5.05-.97.23-3.28-.68-2.77-1.09-4.53-3.92-4.67-4.1-.13-.18-1.11-1.48-1.11-2.83s.71-2 .96-2.28c.25-.27.55-.34.73-.34s.36 0 .52.01c.17 0 .39-.06.61.47.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.12.6-.07.16-.18.7-.81.88-1.09.18-.27.37-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+  <span class="txt">Asesoría</span>
+</a>
+
+<script src="assets/catalogo.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var A = window.SuonoApp, S = window.SUONO;
+
+  /* Sugerencias con miniatura: antes el buscador saltaba directo
+     a la lista filtrada, sin ayudar a elegir. */
+  (function () {
+    var inp = document.querySelector('#searchInput') || document.querySelector('.search input');
+    if (!inp) return;
+    var caja = document.createElement('div');
+    caja.className = 'sug'; caja.hidden = true;
+    (document.querySelector('.search-box') || inp.parentElement).appendChild(caja);
+
+    function pinta() {
+      var q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { caja.hidden = true; return; }
+      var t = q.split(/\s+/);
+      var r = S.PRODUCTOS.filter(function (p) {
+        var txt = (p.n + ' ' + p.m + ' ' + p.g + ' ' + p.s).toLowerCase();
+        return t.every(function (w) { return txt.indexOf(w) >= 0; });
+      }).slice(0, 6);
+      if (!r.length) {
+        caja.innerHTML = '<p class="sug-none">Sin coincidencias. Escríbenos y lo buscamos por ti.</p>';
+      } else {
+        caja.innerHTML = r.map(function (p) {
+          return '<a class="sug-item" href="producto.html?id=' + p.id + '">' +
+            '<span class="sug-im"><img src="' + p.img + '" alt=""></span>' +
+            '<span class="sug-tx"><b>' + A.esc(p.n) + '</b><i>' + A.esc(p.m) + ' · ' + A.esc(p.s) + '</i></span>' +
+            (typeof p.p === 'number' ? '<span class="sug-p">' + A.sol(p.p) + '</span>' : '<span class="sug-p sug-p--q">Cotizar</span>') +
+          '</a>';
+        }).join('');
+      }
+      caja.hidden = false;
+    }
+    inp.addEventListener('input', pinta);
+    inp.addEventListener('focus', pinta);
+  })();
+
+  var $ = A.$, $$ = A.$$, esc = A.esc;
+
+  var ov = A.$('#searchOv');
+  if (ov) {
+    A.$('#openSearch').addEventListener('click', function () {
+      ov.classList.add('open'); document.body.style.overflow = 'hidden';
+      setTimeout(function () { A.$('#searchInput').focus(); }, 220);
+    });
+    var cerrar = function () { ov.classList.remove('open'); document.body.style.overflow = ''; };
+    A.$('#closeSearch').addEventListener('click', cerrar);
+    ov.addEventListener('click', function (e) { if (e.target === ov) cerrar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  }
+  var mq = document.getElementById('mq'); if (mq) mq.innerHTML += mq.innerHTML;
+
+  var TODOS = S.PRODUCTOS;
+
+  /* ---------- Estado desde la URL ---------- */
+  /* Se acepta el estado tanto en query como en fragmento: el fragmento
+     es el que sobrevive cuando la página se sirve embebida. */
+  var qs = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+  var estado = {
+    g: qs.getAll('g').filter(Boolean),
+    s: qs.getAll('s').filter(Boolean),
+    m: qs.getAll('m').filter(Boolean),
+    q: (qs.get('q') || '').trim(),
+    sort: 'rel'
+  };
+
+  if (estado.q) $('#topSearch').value = estado.q;
+
+  /* ---------- Facetas ---------- */
+  var GRUPOS = S.ARBOL.map(function (g) { return g[0]; });
+  var SUBS   = {};
+  S.ARBOL.forEach(function (g) { SUBS[g[0]] = g[1]; });
+  var MARCAS = Array.from(new Set(TODOS.map(function (p) { return p.m; }))).sort(function (a, b) {
+    return a.localeCompare(b, 'es');
+  });
+
+  /* Cuenta cuántos productos daría una faceta, ignorando su propio filtro */
+  function cuenta(tipo, valor) {
+    return TODOS.filter(function (p) {
+      return coincide(p, tipo) && (
+        tipo === 'g' ? p.g === valor : tipo === 's' ? p.s === valor : p.m === valor
+      );
+    }).length;
+  }
+
+  function coincide(p, ignorar) {
+    if (ignorar !== 'g' && estado.g.length && estado.g.indexOf(p.g) < 0) return false;
+    if (ignorar !== 's' && estado.s.length && estado.s.indexOf(p.s) < 0) return false;
+    if (ignorar !== 'm' && estado.m.length && estado.m.indexOf(p.m) < 0) return false;
+    if (estado.q) {
+      var t = (p.n + ' ' + p.m + ' ' + p.g + ' ' + p.s).toLowerCase();
+      if (estado.q.toLowerCase().split(/\s+/).some(function (w) { return t.indexOf(w) < 0; })) return false;
+    }
+    return true;
+  }
+
+  /* Subcategorías visibles: sólo las de los grupos elegidos (o todas) */
+  function subsVisibles() {
+    var gs = estado.g.length ? estado.g : GRUPOS;
+    var out = [];
+    gs.forEach(function (g) { (SUBS[g] || []).forEach(function (s) { out.push(s); }); });
+    return out.filter(function (s) { return TODOS.some(function (p) { return p.s === s; }); });
+  }
+
+  /* ---------- Pintado de filtros ---------- */
+  var CHEV = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function grupoHTML(titulo, tipo, valores) {
+    if (!valores.length) return '';
+    return '<div class="fgroup">' +
+      '<button type="button" aria-expanded="true">' + esc(titulo) + ' ' + CHEV + '</button>' +
+      '<div class="fbody"><div><div class="inner">' +
+        valores.map(function (v) {
+          var n = cuenta(tipo, v);
+          var on = estado[tipo].indexOf(v) >= 0;
+          return '<label class="fopt">' +
+            '<input type="checkbox" data-t="' + tipo + '" value="' + esc(v) + '"' + (on ? ' checked' : '') + (n === 0 && !on ? ' disabled' : '') + '>' +
+            '<span>' + esc(v) + '</span><span class="c num">' + n + '</span>' +
+          '</label>';
+        }).join('') +
+      '</div></div></div>' +
+    '</div>';
+  }
+
+  function pintarFiltros() {
+    $('#fGroups').innerHTML =
+      grupoHTML('Categoría', 'g', GRUPOS) +
+      grupoHTML('Subcategoría', 's', subsVisibles()) +
+      grupoHTML('Marca', 'm', MARCAS);
+  }
+
+  /* ---------- Pintado de resultados ---------- */
+  function aplicar() {
+    var res = TODOS.filter(function (p) { return coincide(p); });
+
+    if (estado.sort === 'az') res.sort(function (a, b) { return a.n.localeCompare(b.n, 'es'); });
+    if (estado.sort === 'za') res.sort(function (a, b) { return b.n.localeCompare(a.n, 'es'); });
+    if (estado.sort === 'marca') res.sort(function (a, b) {
+      return a.m.localeCompare(b.m, 'es') || a.n.localeCompare(b.n, 'es');
+    });
+    /* Relevancia: con búsqueda puntúa dónde aparece el término;
+       sin búsqueda respeta el orden del catálogo. Antes no hacía nada. */
+    if (estado.sort === 'rel' && estado.q) {
+      var ter = estado.q.toLowerCase().split(/\s+/);
+      var punt = function (p) {
+        var n = p.n.toLowerCase(), m = p.m.toLowerCase(), s2 = (p.g + ' ' + p.s).toLowerCase(), t = 0;
+        ter.forEach(function (w) {
+          if (m.indexOf(w) === 0) t += 6;
+          if (n.indexOf(w) === 0) t += 5;
+          if (n.indexOf(w) >= 0) t += 3;
+          if (s2.indexOf(w) >= 0) t += 1;
+        });
+        return t;
+      };
+      res.sort(function (a, b) { return punt(b) - punt(a) || a.n.localeCompare(b.n, 'es'); });
+    }
+
+    $('#rCount').textContent = res.length;
+    if ($('#fApplyN')) $('#fApplyN').textContent = res.length;
+    $('#grid').innerHTML = res.map(function (p) { return A.card(p); }).join('');
+    $('#grid').hidden = res.length === 0;
+    $('#empty').hidden = res.length !== 0;
+
+    /* Chips activos */
+    var activos = [];
+    ['g', 's', 'm'].forEach(function (t) {
+      estado[t].forEach(function (v) { activos.push({ t: t, v: v }); });
+    });
+    if (estado.q) activos.push({ t: 'q', v: estado.q });
+
+    $('#chips').innerHTML = activos.length
+      ? activos.map(function (a) {
+          return '<span class="chip">' + (a.t === 'q' ? 'Búsqueda: ' : '') + esc(a.v) +
+            '<button type="button" data-rm-t="' + a.t + '" data-rm-v="' + esc(a.v) + '" aria-label="Quitar ' + esc(a.v) + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span>';
+        }).join('') + '<button class="clear" type="button" id="clearAll">Limpiar todo</button>'
+      : '';
+
+    var nf = estado.g.length + estado.s.length + estado.m.length;
+    $('#fCount').textContent = nf ? '(' + nf + ')' : '';
+
+    /* Título y miga según el filtro */
+    var t = 'Todo el catálogo';
+    if (estado.q) t = 'Resultados para “' + estado.q + '”';
+    else if (estado.s.length === 1) t = estado.s[0];
+    else if (estado.g.length === 1) t = estado.g[0];
+    $('#ltitle').textContent = t;
+    document.title = t + ' — Suono Master';
+
+    var mig = '<a href="index.html">Inicio</a>';
+    var sep = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2 8.5 6l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    mig += sep + '<a href="categoria.html">Catálogo</a>';
+    if (estado.g.length === 1) mig += sep + (estado.s.length === 1
+      ? '<a href="categoria.html?g=' + encodeURIComponent(estado.g[0]) + '">' + esc(estado.g[0]) + '</a>'
+      : '<span class="cur">' + esc(estado.g[0]) + '</span>');
+    if (estado.s.length === 1) mig += sep + '<span class="cur">' + esc(estado.s[0]) + '</span>';
+    $('#crumb').innerHTML = mig;
+
+    pintarFiltros();
+    sincronizarURL();
+  }
+
+  function sincronizarURL() {
+    var p = new URLSearchParams();
+    estado.g.forEach(function (v) { p.append('g', v); });
+    estado.s.forEach(function (v) { p.append('s', v); });
+    estado.m.forEach(function (v) { p.append('m', v); });
+    if (estado.q) p.set('q', estado.q);
+    var s = p.toString();
+    try { history.replaceState(null, '', s ? '#' + s : location.pathname); } catch (e) {}
+  }
+
+  /* ---------- Eventos ---------- */
+  $('#fGroups').addEventListener('change', function (e) {
+    var i = e.target;
+    if (i.tagName !== 'INPUT') return;
+    var t = i.dataset.t, v = i.value;
+    var k = estado[t].indexOf(v);
+    if (i.checked && k < 0) estado[t].push(v);
+    if (!i.checked && k >= 0) estado[t].splice(k, 1);
+    if (t === 'g') estado.s = estado.s.filter(function (s) { return subsVisibles().indexOf(s) >= 0; });
+    aplicar();
+  });
+
+  $('#fGroups').addEventListener('click', function (e) {
+    var b = e.target.closest('.fgroup > button');
+    if (!b) return;
+    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
+
+  $('#chips').addEventListener('click', function (e) {
+    if (e.target.id === 'clearAll') {
+      estado.g = []; estado.s = []; estado.m = []; estado.q = '';
+      $('#topSearch').value = '';
+      return aplicar();
+    }
+    var b = e.target.closest('[data-rm-t]');
+    if (!b) return;
+    var t = b.dataset.rmT, v = b.dataset.rmV;
+    if (t === 'q') { estado.q = ''; $('#topSearch').value = ''; }
+    else estado[t] = estado[t].filter(function (x) { return x !== v; });
+    aplicar();
+  });
+
+  $('#sort').addEventListener('change', function () { estado.sort = this.value; aplicar(); });
+
+  /* El buscador del header filtra en la misma página */
+  $$('form[role="search"]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      estado.q = $('#topSearch').value.trim();
+      aplicar();
+    }, true);
+  });
+
+  /* Panel de filtros en móvil */
+  var fp = $('#filters'), sc = $('#scrim');
+  $('#fOpen').addEventListener('click', function () { fp.classList.add('open'); sc.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  function cerrarF() { fp.classList.remove('open'); sc.classList.remove('open'); document.body.style.overflow = ''; }
+  $('#fClose').addEventListener('click', cerrarF);
+  if ($('#fApply')) $('#fApply').addEventListener('click', cerrarF);
+  sc.addEventListener('click', cerrarF);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarF(); });
+
+  aplicar();
+});
+</script>
+</body>
+</html>
